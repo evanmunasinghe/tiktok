@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ඔබත් TikTok පිස්සෙක්ද? 🤡</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --cyan:#25f4ee; --pink:#fe2c55; --bg:#0a0a0a; --card:#161616; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans Sinhala', sans-serif; background:var(--bg); color:#fff; line-height:1.7; overflow-x:hidden; }
+  section { min-height:100vh; padding:4rem 1.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .hidden { display:none; }
+  h1 { font-size:clamp(2rem,6vw,4rem); font-weight:900; text-shadow:3px 3px var(--pink), -3px -3px var(--cyan); animation:glitch 1.5s infinite; max-width:900px; }
+  @keyframes glitch {
+    0%,90%,100% { transform:none; }
+    92% { transform:translate(-3px,2px); text-shadow:-3px 3px var(--pink), 3px -3px var(--cyan); }
+    95% { transform:translate(3px,-2px); }
+  }
+  h2 { font-size:clamp(1.6rem,4vw,2.5rem); margin-bottom:1.5rem; color:var(--cyan); }
+  .sub { margin:1.5rem 0 2.5rem; opacity:.8; font-size:1.1rem; }
+  .btns { display:flex; gap:1.5rem; position:relative; }
+  button { font-family:inherit; font-size:1.3rem; font-weight:700; padding:.9rem 2.2rem; border:none; border-radius:50px; cursor:pointer; transition:transform .15s; }
+  button:hover { transform:scale(1.08); }
+  .yes { background:var(--pink); color:#fff; }
+  .no { background:var(--cyan); color:#000; position:relative; transition:left .2s, top .2s; }
+  .card { background:var(--card); border:2px solid var(--pink); border-radius:20px; padding:2rem; max-width:650px; width:100%; box-shadow:0 0 30px rgba(254,44,85,.3); }
+  #roast { font-size:1.4rem; min-height:5rem; margin-bottom:1.5rem; }
+  input[type=number] { font-family:inherit; font-size:1.3rem; padding:.6rem 1rem; width:120px; border-radius:12px; border:2px solid var(--cyan); background:#000; color:#fff; text-align:center; }
+  #result { margin-top:1.5rem; font-size:1.2rem; }
+  #result b { color:var(--pink); font-size:1.6rem; }
+  .tips { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.2rem; max-width:1000px; width:100%; text-align:left; }
+  .tip { background:var(--card); border-left:4px solid var(--cyan); border-radius:12px; padding:1.3rem; }
+  .tip h3 { color:var(--cyan); margin-bottom:.4rem; font-size:1.15rem; }
+  .challenge { text-align:left; display:inline-block; }
+  .challenge label { display:block; font-size:1.15rem; margin:.5rem 0; cursor:pointer; }
+  .challenge input { width:20px; height:20px; margin-right:.7rem; accent-color:var(--pink); vertical-align:middle; }
+  #done { margin-top:1.5rem; color:var(--cyan); font-weight:700; font-size:1.3rem; }
+</style>
+</head>
+<body>
+
+<section id="hero">
+  <h1>ඔබත් TikTok කරන අඩු මානසික පොන්නයෙක්ද? 🤡📱</h1>
+  <p class="sub">අවංකව උත්තර දෙන්න... ඔයාගේ කිම්බ දැනටමත් කසනවා නේද? 👀</p>
+  <div class="btns">
+    <button class="yes" id="yes">ඔව් 😭</button>
+    <button class="no" id="no">නෑ 😎</button>
+  </div>
+</section>
+
+<div id="rest" class="hidden">
+  <section>
+    <h2>🔥 සුනාමි දරු​වෝ 🔥</h2>
+    <div class="card">
+      <p id="roast">චූ කරලා බුදියගනින් පොඩි පොන්නයෝ 🚽</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // "නෑ" button dodges the cursor
+  const no = document.getElementById('no');
+  const dodge = () => {
+    no.style.left = (Math.random() * 300 - 150) + 'px';
+    no.style.top = (Math.random() * 200 - 100) + 'px';
+  };
+  no.addEventListener('mouseenter', dodge);
+  no.addEventListener('click', dodge); // touch screens
+
+  document.getElementById('yes').onclick = () => {
+    document.getElementById('rest').classList.remove('hidden');
+    document.getElementById('rest').scrollIntoView({ behavior: 'smooth' });
+  };
+</script>
+</body>
+</html>
